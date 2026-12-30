@@ -1,0 +1,23 @@
+---
+- name: VM setup
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Installing packages for python env
+      apt:
+        name:
+          - python3-pip
+        update_cache: yes
+
+    - name: Create directory
+      file:
+        path: "/home/{{ ansible_user }}/basic-http-server"
+        state: directory
+        owner: "{{ ansible_user }}"
+
+    - name: Install apache2
+      apt:
+        name: apache2
+        update_cache: yes
+        state: latest
